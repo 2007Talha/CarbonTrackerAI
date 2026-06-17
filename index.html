@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Track, understand, and reduce your carbon footprint with premium insights, interactive calculators, what-if simulators, and eco-milestones.">
+    <title>CarbonTracker Pro - Eco Footprint & Reduction Dashboard</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Chart.js via CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- TOP NAVIGATION BAR -->
+        <header class="main-header">
+            <div class="logo-area">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M12 18.5c.28 0 .5-.22.5-.5v-7c0-.28-.22-.5-.5-.5s-.5.22-.5.5v7c0 .28.22.5.5.5z" fill="currentColor"/>
+                        <path d="M12 2c5.52 0 10 4.48 10 10s-4.48 10-10 10S2 17.52 2 12c0-3 1.5-6 4-8" stroke="#10B981" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <h1>Carbon<span>Tracker</span> <span class="badge-pro">PRO</span></h1>
+            </div>
+            
+            <div class="header-stats">
+                <div class="stat-bubble ranking-bubble">
+                    <span class="bubble-label">Eco Rank</span>
+                    <span class="bubble-value" id="ecoRank">Calculating...</span>
+                </div>
+                <div class="stat-bubble points-bubble">
+                    <span class="bubble-label">CO₂ Saved Points</span>
+                    <span class="bubble-value" id="totalPoints">0 pts</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- MAIN DASHBOARD CONTENT -->
+        <main class="dashboard-grid">
+            
+            <!-- LEFT COLUMN: INPUT CALCULATORS & CONTROLS -->
+            <section class="calculator-card glass-panel">
+                <div class="card-header">
+                    <h2>1. Your Footprint Inputs</h2>
+                    <p class="subtitle">Complete the fields below to calculate your carbon emission profile</p>
+                </div>
+
+                <!-- Tabs navigation -->
+                <div class="tabs-nav">
+                    <button class="tab-btn active" data-tab="transport">
+                        <span class="tab-icon">🚗</span> Travel
+                    </button>
+                    <button class="tab-btn" data-tab="energy">
+                        <span class="tab-icon">🔌</span> Utilities
+                    </button>
+                    <button class="tab-btn" data-tab="diet">
+                        <span class="tab-icon">🥗</span> Diet
+                    </button>
+                    <button class="tab-btn" data-tab="waste">
+                        <span class="tab-icon">🗑️</span> Shopping & Waste
+                    </button>
+                </div>
+
+                <!-- Tab contents -->
+                <div class="tabs-content">
+                    
+                    <!-- TAB 1: TRANSPORT & TRAVEL -->
+                    <div class="tab-pane active" id="tab-transport">
+                        <h3>Daily Commute & Flights</h3>
+                        
+                        <div class="input-group">
+                            <label for="carDistance">Car Travel (km per week)</label>
+                            <input type="number" id="carDistance" min="0" value="150" class="styled-input">
+                        </div>
+
+                        <div class="input-group">
+                            <label for="carType">Car Engine Type</label>
+                            <select id="carType" class="styled-select">
+                                <option value="petrol">Petrol / Diesel Car</option>
+                                <option value="hybrid">Hybrid Car</option>
+                                <option value="electric" selected>Electric Car</option>
+                                <option value="none">No Car (Public Transit / Bike only)</option>
+                            </select>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="transitDistance">Public Transport (km per week)</label>
+                            <input type="number" id="transitDistance" min="0" value="80" class="styled-input">
+                        </div>
+
+                        <div class="divider"></div>
+                        <h4>Annual Air Travel</h4>
+
+                        <div class="grid-inputs">
+                            <div class="input-group">
+                                <label for="flightsShort">Short flights (<3h)</label>
+                                <input type="number" id="flightsShort" min="0" value="2" class="styled-input">
+                            </div>
+                            <div class="input-group">
+                                <label for="flightsMedium">Medium flights (3-6h)</label>
+                                <input type="number" id="flightsMedium" min="0" value="1" class="styled-input">
+                            </div>
+                            <div class="input-group">
+                                <label for="flightsLong">Long flights (>6h)</label>
+                                <input type="number" id="flightsLong" min="0" value="0" class="styled-input">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TAB 2: UTILITIES & ENERGY -->
+                    <div class="tab-pane" id="tab-energy">
+                        <h3>Household Utilities & Water</h3>
+
+                        <div class="input-group">
+                            <label for="electricity">Electricity Consumption (kWh / month)</label>
+                            <input type="number" id="electricity" min="0" value="350" class="styled-input">
+                        </div>
+
+                        <div class="input-group">
+                            <label for="cleanEnergy">Clean Energy (Solar / Wind) Share (%)</label>
+                            <div class="range-container">
+                                <input type="range" id="cleanEnergy" min="0" max="100" value="20" class="styled-slider">
+                                <span class="range-val" id="cleanEnergyVal">20%</span>
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="gas">Natural Gas Consumption (kWh or equivalent / month)</label>
+                            <input type="number" id="gas" min="0" value="400" class="styled-input">
+                        </div>
+
+                        <div class="input-group">
+                            <label for="water">Average Daily Water Use (liters / person / day)</label>
+                            <div class="range-container">
+                                <input type="range" id="water" min="30" max="400" value="150" class="styled-slider">
+                                <span class="range-val" id="waterVal">150 L</span>
+                            </div>
+                            <span class="help-text">Average is ~150 liters. Low-flow fittings save up to 40%.</span>
+                        </div>
+                    </div>
+
+                    <!-- TAB 3: DIET & FOOD -->
+                    <div class="tab-pane" id="tab-diet">
+                        <h3>Dietary Footprint</h3>
+
+                        <div class="input-group">
+                            <label for="dietType">Primary Diet Choice</label>
+                            <select id="dietType" class="styled-select">
+                                <option value="heavyMeat">High Meat Consumption (Daily beef/pork)</option>
+                                <option value="averageMeat" selected>Average Meat Consumption (Balanced diet)</option>
+                                <option value="vegetarian">Vegetarian (No meat, does eat dairy/eggs)</option>
+                                <option value="vegan">Vegan (Entirely plant-based)</option>
+                            </select>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="foodWaste">Estimated Food Waste</label>
+                            <select id="foodWaste" class="styled-select">
+                                <option value="none">None (Zero waste, composting all scraps)</option>
+                                <option value="low" selected>Low (Careful buying, minor scrap waste)</option>
+                                <option value="average">Average (Some food goes bad weekly)</option>
+                                <option value="high">High (Discarding left-overs regularly)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- TAB 4: CONSUMPTION & WASTE -->
+                    <div class="tab-pane" id="tab-waste">
+                        <h3>Shopping & Waste Habits</h3>
+
+                        <div class="input-group">
+                            <label for="shoppingHabits">Household Purchasing & Clothes</label>
+                            <select id="shoppingHabits" class="styled-select">
+                                <option value="high">High Consumer (Frequent buying, fast-fashion, tech)</option>
+                                <option value="average" selected>Average Consumer (Standard purchases, periodic upgrades)</option>
+                                <option value="eco">Eco-Conscious (Thrifting, durable buying, minimal purchases)</option>
+                            </select>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="recycleRate">How much of your household waste do you recycle?</label>
+                            <div class="range-container">
+                                <input type="range" id="recycleRate" min="0" max="100" value="40" class="styled-slider">
+                                <span class="range-val" id="recycleRateVal">40%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- MIDDLE COLUMN: RESULTS, GRAPH, AND DYNAMIC SIMULATOR -->
+            <section class="results-column">
+                
+                <!-- FOOTPRINT OVERVIEW MODULE -->
+                <div class="overview-panel glass-panel">
+                    <div class="metrics-container">
+                        <div class="metric-card">
+                            <span class="label">Your Annual Footprint</span>
+                            <div class="main-metric">
+                                <span id="totalCarbon">0.00</span> 
+                                <span class="unit">Tons CO₂e</span>
+                            </div>
+                            <span class="comparison-hint" id="comparisonText">Analyzing emissions...</span>
+                        </div>
+                        <div class="metric-card project-card">
+                            <span class="label">Projected Footprint (Simulated)</span>
+                            <div class="main-metric projected">
+                                <span id="projectedCarbon">0.00</span> 
+                                <span class="unit">Tons CO₂e</span>
+                            </div>
+                            <span class="reduction-pct" id="reductionPct">0% reduction potential</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CHARTS PANEL -->
+                <div class="chart-panel glass-panel">
+                    <div class="card-header">
+                        <h2>Emission Breakdown Comparison</h2>
+                        <p class="subtitle">Current footprint vs. what-if projection (Tons CO₂e/yr)</p>
+                    </div>
+                    <div class="chart-wrapper">
+                        <canvas id="footprintChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- WHAT-IF SIMULATION PANEL -->
+                <div class="simulator-panel glass-panel">
+                    <div class="card-header">
+                        <div class="title-with-badge">
+                            <h2>2. Interactive "What-If" Simulation</h2>
+                            <span class="badge-accent">Live Model</span>
+                        </div>
+                        <p class="subtitle">Drag the sliders to see how simple actions change your predicted footprint (dotted outline on chart)</p>
+                    </div>
+                    
+                    <div class="simulator-controls">
+                        <div class="sim-row">
+                            <div class="sim-label">
+                                <span>🚲 Switch Car Travel to Cycling/Walking</span>
+                                <span class="sim-val-display" id="simCommuteVal">0%</span>
+                            </div>
+                            <input type="range" id="simCommute" min="0" max="100" value="0" class="sim-slider">
+                        </div>
+
+                        <div class="sim-row">
+                            <div class="sim-label">
+                                <span>☀️ Solar Panels / Clean Electricity Setup</span>
+                                <span class="sim-val-display" id="simCleanVal">0%</span>
+                            </div>
+                            <input type="range" id="simClean" min="0" max="100" value="0" class="sim-slider">
+                        </div>
+
+                        <div class="sim-row">
+                            <div class="sim-label">
+                                <span>🥩 Plant-Based Days per Week (Diet Shift)</span>
+                                <span class="sim-val-display" id="simDietVal">0 days</span>
+                            </div>
+                            <input type="range" id="simDiet" min="0" max="7" value="0" class="sim-slider">
+                        </div>
+
+                        <div class="sim-row">
+                            <div class="sim-label">
+                                <span>📦 Zero Waste & Recycling Commitment</span>
+                                <span class="sim-val-display" id="simRecycleVal">No change</span>
+                            </div>
+                            <input type="range" id="simRecycle" min="0" max="100" value="0" class="sim-slider">
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- RIGHT COLUMN: ACTION CHECKLIST, BADGES & OFFSETS -->
+            <section class="insights-column">
+                
+                <!-- ACHIEVEMENTS CABINET -->
+                <div class="achievements-panel glass-panel">
+                    <div class="card-header">
+                        <h2>3. Eco Badges & Milestones</h2>
+                        <p class="subtitle">Complete habits and calculations to unlock badges</p>
+                    </div>
+                    <div class="badges-grid">
+                        <div class="badge-item locked" id="badge-commute">
+                            <div class="badge-icon">🚗</div>
+                            <span class="badge-name">Green Commuter</span>
+                            <span class="badge-desc">Zero car travel</span>
+                        </div>
+                        <div class="badge-item locked" id="badge-solar">
+                            <div class="badge-icon">☀️</div>
+                            <span class="badge-name">Solar Powered</span>
+                            <span class="badge-desc">50%+ Clean Energy</span>
+                        </div>
+                        <div class="badge-item locked" id="badge-plant">
+                            <div class="badge-icon">🥗</div>
+                            <span class="badge-name">Plant-Powered</span>
+                            <span class="badge-desc">Vegan or Vegetarian</span>
+                        </div>
+                        <div class="badge-item locked" id="badge-flights">
+                            <div class="badge-icon">✈️</div>
+                            <span class="badge-name">Grounded</span>
+                            <span class="badge-desc">No annual flights</span>
+                        </div>
+                        <div class="badge-item locked" id="badge-water">
+                            <div class="badge-icon">🚰</div>
+                            <span class="badge-name">Aqua Saver</span>
+                            <span class="badge-desc">Water use &lt; 90L/day</span>
+                        </div>
+                        <div class="badge-item locked" id="badge-waste">
+                            <div class="badge-icon">♻️</div>
+                            <span class="badge-name">Zero Waste</span>
+                            <span class="badge-desc">80%+ Recycled/Compost</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TREE OFFSET SIMULATION -->
+                <div class="offset-panel glass-panel">
+                    <div class="card-header">
+                        <h2>4. Carbon Offset Tree Counter</h2>
+                        <p class="subtitle">How many mature trees does it take to absorb your emissions annually?</p>
+                    </div>
+                    <div class="offset-display">
+                        <div class="tree-kpi">
+                            <span class="tree-count" id="treeCount">0</span>
+                            <span class="tree-label">Trees Required</span>
+                        </div>
+                        <div class="forest-visualization" id="forestVisual">
+                            <!-- Populated dynamically by JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- COUNTRY BENCHMARKS -->
+                <div class="benchmark-panel glass-panel">
+                    <div class="card-header">
+                        <h2>5. Global Comparisons</h2>
+                        <p class="subtitle">Contrast your carbon score (Tons/yr) with global averages</p>
+                    </div>
+                    <div class="benchmark-bars">
+                        <div class="bench-row user-row">
+                            <span class="bench-label">You</span>
+                            <div class="bench-track">
+                                <div class="bench-bar user-bar" id="benchUserBar"></div>
+                            </div>
+                            <span class="bench-val" id="benchUserVal">0.0T</span>
+                        </div>
+                        
+                        <div class="bench-row">
+                            <span class="bench-label">USA</span>
+                            <div class="bench-track">
+                                <div class="bench-bar" style="width: 100%;"></div>
+                            </div>
+                            <span class="bench-val">16.0T</span>
+                        </div>
+
+                        <div class="bench-row">
+                            <span class="bench-label">EU Average</span>
+                            <div class="bench-track">
+                                <div class="bench-bar" style="width: 38.1%;"></div>
+                            </div>
+                            <span class="bench-val">6.1T</span>
+                        </div>
+
+                        <div class="bench-row">
+                            <span class="bench-label">World Avg</span>
+                            <div class="bench-track">
+                                <div class="bench-bar" style="width: 29.3%;"></div>
+                            </div>
+                            <span class="bench-val">4.7T</span>
+                        </div>
+
+                        <div class="bench-row target-row">
+                            <span class="bench-label">Paris Target</span>
+                            <div class="bench-track">
+                                <div class="bench-bar target-bar" style="width: 12.5%;"></div>
+                            </div>
+                            <span class="bench-val">2.0T</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PERSONALIZED INSIGHTS & ACTIONS -->
+                <div class="actions-panel glass-panel">
+                    <div class="card-header">
+                        <h2>6. Action Center & Tips</h2>
+                        <p class="subtitle">Check actions you have adopted to claim CO₂ saved points</p>
+                    </div>
+                    <div class="insights-box" id="personalizedInsight">
+                        <!-- Populated by JavaScript -->
+                    </div>
+                    <div class="checklist-items">
+                        <div class="check-item">
+                            <input type="checkbox" id="act-commute" data-pts="150" data-saved="0.8">
+                            <label for="act-commute">
+                                <strong>Work from Home / Bike</strong>
+                                <span>Switch 2 days of commute to remote or active travel (+150 pts, saves 0.8t)</span>
+                            </label>
+                        </div>
+                        <div class="check-item">
+                            <input type="checkbox" id="act-meat" data-pts="120" data-saved="0.5">
+                            <label for="act-meat">
+                                <strong>Meatless Mondays</strong>
+                                <span>Eat vegetarian or vegan diets at least one day a week (+120 pts, saves 0.5t)</span>
+                            </label>
+                        </div>
+                        <div class="check-item">
+                            <input type="checkbox" id="act-led" data-pts="80" data-saved="0.3">
+                            <label for="act-led">
+                                <strong>LED Lighting & Smart Thermostat</strong>
+                                <span>Install efficient lighting & reduce heating target by 1.5°C (+80 pts, saves 0.3t)</span>
+                            </label>
+                        </div>
+                        <div class="check-item">
+                            <input type="checkbox" id="act-recycle" data-pts="60" data-saved="0.2">
+                            <label for="act-recycle">
+                                <strong>Composting & Advanced Recycling</strong>
+                                <span>Sort packaging and compost organic kitchen waste (+60 pts, saves 0.2t)</span>
+                            </label>
+                        </div>
+                        <div class="check-item">
+                            <input type="checkbox" id="act-water" data-pts="50" data-saved="0.15">
+                            <label for="act-water">
+                                <strong>5-Minute Showers</strong>
+                                <span>Limit shower duration and fit low-flow water taps (+50 pts, saves 0.15t)</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    
+    <script src="app.js"></script>
+</body>
+</html>

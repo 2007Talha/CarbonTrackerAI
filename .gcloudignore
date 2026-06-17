@@ -1,0 +1,8 @@
+# Exclude large files and non-essential assets from Cloud Build upload
+gcloud.zip
+gcloud-sdk/
+install-gcloud.ps1
+BIT9632.tmp
+.git/
+*.tmp
+*.log
